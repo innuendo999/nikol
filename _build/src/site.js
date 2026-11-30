@@ -163,7 +163,7 @@
     };
     g.querySelector('[data-prev]').addEventListener('click', function () { go(-1); });
     g.querySelector('[data-next]').addEventListener('click', function () { go(1); });
-    g.querySelector('.tg-modes').hidden = false;
+    if (g.querySelector('.tg-modes')) g.querySelector('.tg-modes').hidden = false;
     g.querySelector('.tg-ctrl').hidden = false;
     g.classList.add('is-on');
     apply();
@@ -236,6 +236,32 @@
       navigator.clipboard.writeText(b.dataset.copy).then(function () {
         b.classList.add('is-done'); b.setAttribute('aria-label', b.dataset.done);
       });
+    });
+  });
+
+  // Blog (review): packaging vs performance switch
+  document.querySelectorAll('[data-flip]').forEach(function (box) {
+    var ui = box.querySelector('.ck-flip-ui'), btns = ui.querySelectorAll('[data-side]');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        box.dataset.show = b.dataset.side;
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+    ui.hidden = false;
+    box.classList.add('is-on');
+  });
+
+  // Blog: copy a discount code
+  document.querySelectorAll('[data-code]').forEach(function (b) {
+    if (!navigator.clipboard) return;
+    var label = b.textContent;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.code).then(function () {
+        b.textContent = b.dataset.done;
+        setTimeout(function () { b.textContent = label; }, 1800);
+      }).catch(function () {});
     });
   });
 })();

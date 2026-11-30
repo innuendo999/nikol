@@ -777,6 +777,7 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (max-width:700px){.bl-hero{padding:104px 0 48px}.bl-post-head{padding:104px 0 36px}.bcover--big .cv-panel{width:86%;padding:20px}.bcover--big .cv-big{font-size:32px}.bl-svcs{padding:72px 0}}
 
 /* per-post cover tints (generated from posts.COVERS) */
+.cv--catkin{--tint:#B4456E;--glow:#FF9CC2}.cv--catkin:not(.bcover--big){aspect-ratio:3/4}
 .cv--blush{--tint:#C8701E;--glow:#fff}.cv--blush:not(.bcover--big){aspect-ratio:10/9}.cv--blush .cv-bar i{width:64%}
 .cv--travel{--tint:#14244F;--glow:#3B7BFF}.cv--travel:not(.bcover--big){aspect-ratio:4/5}
 .cv--brushes{--tint:#D9708F;--glow:#fff}.cv--brushes:not(.bcover--big){aspect-ratio:1/1}.cv--brushes .cv-bar i{width:82%}
@@ -1248,3 +1249,27 @@ h1,h2,h3{overflow-wrap:break-word}
 .g-fab-x:hover{opacity:1}
 @media (max-width:600px){.g-fab{right:12px;bottom:12px}.g-fab-a{padding:6px 14px 6px 6px;gap:10px}.g-fab-ph{flex-basis:38px;height:48px}.g-fab-n{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.g-fab,.g-fab-a{transition:none}}
+
+/* blog: Catkin review (.ck-*) */
+.ck-code{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border:1px solid var(--ink);padding:22px 26px}
+.ck-code-v{display:flex;align-items:center;gap:16px;margin-top:6px}
+.ck-code-c{font:500 clamp(26px,3vw,36px)/1 var(--f-sans);font-stretch:125%;letter-spacing:.04em;text-transform:uppercase}
+.ck-code>p{flex:1 1 280px;color:var(--muted)}
+.ck-flip{display:flex;flex-direction:column;gap:18px}
+.ck-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.ck-cards li{background:var(--paper);padding:22px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.65}
+.ck-cards h3{margin:0}
+.ck-side{display:flex;flex-direction:column;gap:6px}
+.ck-flip.is-on .ck-side{animation:bc-fade .5s cubic-bezier(.2,.7,.2,1)}
+.ck-flip.is-on[data-show="box"] .ck-in,.ck-flip.is-on[data-show="in"] .ck-box{display:none}
+.ck-flip.is-on[data-show="in"] .ck-cards li{background:var(--blush)}
+.ck-meter{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--ink);padding-top:18px}
+.ck-row{display:grid;grid-template-columns:150px 1fr 150px;gap:16px;align-items:center;font-size:16px}
+.ck-name{font:600 14px/1.2 var(--f-sans);font-stretch:112%;letter-spacing:.06em;text-transform:uppercase}
+.ck-track{height:10px;background:var(--hair);position:relative;overflow:hidden}
+.ck-fill{position:absolute;inset:0 auto 0 0;background:var(--red);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ck-fill.lvl-1{width:25%;background:#7FA88E}.ck-fill.lvl-2{width:50%;background:#C9A34E}.ck-fill.lvl-3{width:75%;background:#C0485A}
+.ck-meter.is-armed:not(.is-in) .ck-fill{transform:scaleX(0)}
+.ck-val{font-family:var(--f-serif);color:var(--muted)}
+@media (max-width:900px){.ck-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.ck-cards{grid-template-columns:1fr}.ck-row{grid-template-columns:1fr;gap:6px}}

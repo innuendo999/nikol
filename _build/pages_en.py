@@ -39,7 +39,7 @@ def home():
     h += header(LANG, 'home', '/')
     h += home_body(LANG)
     h += reviews(LANG, 'what clients say', pick('zoe', 'nelli', 'glenn', 'polina', 'shirley', 'darya', 'beata', 'marie', 'lena'), top=False)
-    h += teaser(LANG, ['blush', 'travel', 'brushes'], 'From the blog', 'tutorials &amp; honest reviews')
+    h += teaser(LANG, ['catkin', 'blush', 'travel'], 'From the blog', 'tutorials &amp; honest reviews')
     h += faq(LANG, 'popular questions', faq_items)
     h += guide_fab(LANG)
     h += footer(LANG, 'Contact me', 'Do you need help with creative make-up?',

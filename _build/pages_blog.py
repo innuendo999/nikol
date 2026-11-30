@@ -10,6 +10,7 @@ import post_catrice
 import post_brushes
 import post_travel
 import post_blush
+import post_catkin
 
 L_BLOG = {
     'cs': dict(home=('Domů', '/'), blog='Blog', blog_path='/blog/', read='min čtení', by='Autorka', role='vizážistka, Praha',
@@ -334,8 +335,8 @@ NYX['cs'] = dict(
     bio='Vizážistka v Praze, kde žiji od roku 2021. Věnuji se svatebnímu, večernímu a editoriálnímu líčení a učím individuální kurzy. Na YouTube každý týden ukazuji, jak líčím a které produkty opravdu používám.',
 )
 
-CONTENT = {'blush': post_blush.C, 'travel': post_travel.C, 'brushes': post_brushes.C, 'summer': SUMMER, 'nyx': NYX, 'empties': post_empties.C, 'catrice': post_catrice.C}
-EXTRA = {'blush': post_blush.EXTRA, 'travel': post_travel.EXTRA, 'brushes': post_brushes.EXTRA, 'catrice': post_catrice.EXTRA, 'empties': post_empties.EXTRA, 'summer': dict(products=SUMMER_PRODUCTS, brands=SUMMER_BRANDS, about=('Make-up bez make-upu', 'No-makeup makeup'), video_name='Summer makeup 2.0'),
+CONTENT = {'catkin': post_catkin.C, 'blush': post_blush.C, 'travel': post_travel.C, 'brushes': post_brushes.C, 'summer': SUMMER, 'nyx': NYX, 'empties': post_empties.C, 'catrice': post_catrice.C}
+EXTRA = {'catkin': post_catkin.EXTRA, 'blush': post_blush.EXTRA, 'travel': post_travel.EXTRA, 'brushes': post_brushes.EXTRA, 'catrice': post_catrice.EXTRA, 'empties': post_empties.EXTRA, 'summer': dict(products=SUMMER_PRODUCTS, brands=SUMMER_BRANDS, about=('Make-up bez make-upu', 'No-makeup makeup'), video_name='Summer makeup 2.0'),
          'nyx': dict(products=[], brands=NYX_BRANDS, about=('Recenze NYX', 'NYX makeup review'), video_name='Все обличчя NYX',
                      upload='2026-03-20', video_desc='Nikol Pavlova applies a complete look using only NYX products and tests how it wears over a full day.')}
 
@@ -451,7 +452,7 @@ def article(key, lang):
         pid = 'produkty' if lang == 'cs' else 'products'
         prod_html = (f'<h2 id="{pid}">{t["products"]}</h2>\n<p class="fine-print">{t["products_note"]}</p>\n<ul class="prod-list">'
                      + ''.join(f'<li><a href="{u}" rel="nofollow sponsored">{n}</a></li>' for n, u in ex['products']) + '</ul>\n')
-    verdict_top = key in ('nyx', 'catrice')
+    verdict_top = key in ('nyx', 'catrice', 'catkin')
     grid_html = ''
     if ex.get('grid') and any('prod-' + g[0] in IMG for g in ex['grid']):
         gid = ('produkty' if lang == 'cs' else 'products') + ('-foto' if ex['products'] and lang == 'cs' else '-photos' if ex['products'] else '')
@@ -537,7 +538,7 @@ def index(lang):
         lead = 'Postupy, které používám na klientkách i na sobě, a poctivé recenze produktů. Psáno tak, abyste si vybrali lepší kosmetiku a vytvořili look, který vám sedí.'
         latest, more, topics_h, topics_sub, read_btn = 'Nejnovější článek', 'Další články', 'Témata', 'o čem píšu', 'Číst článek →'
         topics = [('Tutoriály', 'Krok za krokem: přirozený, letní, cestovní i večerní make-up, tvářenka a péče o štětce.', '4 články', True),
-                  ('Recenze produktů', 'Testuji kosmetiku na sobě i v práci a říkám, co se vyplatí.', '3 články', True),
+                  ('Recenze produktů', 'Testuji kosmetiku na sobě i v práci a říkám, co se vyplatí.', '4 články', True),
                   ('Svatby a akce', 'Jak se připravit na make-up, který vydrží celý den.', 'Připravujeme', False)]
         alt = [('cs', path), ('en', '/en/blog/'), ('x-default', path)]
     else:
@@ -547,7 +548,7 @@ def index(lang):
         lead = 'Routines I use on clients and on myself, plus honest product reviews, written to help you choose better products and create looks that suit you.'
         latest, more, topics_h, topics_sub, read_btn = 'Latest article', 'More articles', 'Topics', 'what I write about', 'Read the article →'
         topics = [('Tutorials', 'Step by step: natural, summer, travel and evening makeup, blush, plus brush care.', '4 articles', True),
-                  ('Product reviews', 'I test products on myself and at work and tell you what is worth it.', '3 articles', True),
+                  ('Product reviews', 'I test products on myself and at work and tell you what is worth it.', '4 articles', True),
                   ('Bridal &amp; events', 'How to prepare for makeup that lasts all day.', 'Coming soon', False)]
         alt = [('cs', '/blog/'), ('en', path), ('x-default', '/blog/')]
     graph = [{'@type': 'Blog', '@id': SITE + path + '#blog', 'name': f'Nikol Pavlova – {t["blog"]}', 'url': SITE + path, 'inLanguage': lang,

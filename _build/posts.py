@@ -2,6 +2,19 @@
 from lib import img, sec_head
 
 POSTS = {
+    'catkin': {
+        'date': '2026-11-30', 'img': 'evening-16', 'video': '5gxWe-_F17A',
+        'cs': dict(path='/blog/recenze-catkin-cinska-kosmetika/', crumb='Recenze Catkin', tag='Recenze',
+                   title='Catkin: luxusní čínská kosmetika, nebo jen krásný obal?',
+                   seo_title='Recenze Catkin: čínská kosmetika očima vizážistky | Nikol Pavlova',
+                   desc='Vizážistka Nikol Pavlova testuje čínskou kosmetiku Catkin, kterou chválí celý TikTok: cushion, pudr, tvářenku, paletu, řasenku a rtěnku. Složení, výdrž a jestli se vyplatí.',
+                   card='Celý TikTok chválí Catkin: luxusní obaly, ceny střední třídy. Testuji cushion, pudr, tvářenku, paletu, řasenku a rtěnku včetně složení a výdrže.'),
+        'en': dict(path='/en/blog/catkin-review-chinese-makeup/', crumb='Catkin review', tag='Reviews',
+                   title='Catkin Review: Luxury Chinese Makeup or Just Pretty Packaging?',
+                   seo_title="Catkin Review: Chinese Makeup Tested by a Makeup Artist | Nikol Pavlova",
+                   desc='Makeup artist Nikol Pavlova tests Catkin, the Chinese makeup brand all over TikTok: cushion, powder, blush, palette, mascara and lipstick. Ingredients, wear and whether it is worth it.',
+                   card='All of TikTok loves Catkin: luxury packaging, mid-range prices. I test the cushion, powder, blush, palette, mascara and lipstick, ingredients and wear included.'),
+    },
     'blush': {
         'date': '2026-11-23', 'img': 'commercial-4', 'video': 'qIsRGQgTsOk',
         'cs': dict(path='/blog/transition-blush-jak-na-to/', crumb='Transition blush', tag='Návod',
@@ -94,7 +107,7 @@ POSTS = {
                    card='I tested a full face of NYX and wore it through a working day: what earned a place in my kit and what I would skip.'),
     },
 }
-ORDER = ['blush', 'travel', 'brushes', 'catrice', 'empties', 'summer', 'nyx']   # newest first
+ORDER = ['catkin', 'blush', 'travel', 'brushes', 'catrice', 'empties', 'summer', 'nyx']   # newest first
 
 MONTHS = {
     'cs': ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'],
@@ -135,6 +148,9 @@ def teaser(lang, keys, title=None, sub=None, hid='blog-h'):
 # ---------------------------------------------------------------- blog covers (tinted photo + glass card)
 # kind: 'panel' (wide card with bar and two stats) or 'pill' (tall card); texts per language, facts from the articles only
 COVERS = {
+    'catkin': dict(tint='#B4456E', ratio='3/4', kind='pill', glow='#FF9CC2',
+                   cs=dict(k='Recenze<br>Catkin', big='6 produktů', sub='čínská kosmetika'),
+                   en=dict(k='Catkin<br>review', big='6 products', sub='Chinese makeup')),
     'blush': dict(tint='#C8701E', ratio='10/9', kind='panel', pct=64,
                   cs=dict(k='Tvářenka', sub='korektor → tvářenka', big='Přechod', s1='Umístění', v1='podle tvaru tváře', s2='Nová kolekce', v2='netřeba'),
                   en=dict(k='Blush', sub='concealer → blush', big='Blend', s1='Placement', v1='by face shape', s2='New kit', v2='not needed')),

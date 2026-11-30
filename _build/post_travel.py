@@ -57,7 +57,7 @@ def face(alt, credit, zones_map=None):
 
 def guide(L, steps, zones_map=None):
     """Steps list + sticky face. Each step: (zones, mode, title, products, body). Mode: base / opt / eve."""
-    modes = ''.join(f'<button type="button" data-mode="{k}"{" aria-pressed=" + chr(34) + "true" + chr(34) if k == "day" else ""}>{n}</button>' for k, n in L['modes'])
+    modes = '' if not L.get('modes') else ''.join(f'<button type="button" data-mode="{k}"{" aria-pressed=" + chr(34) + "true" + chr(34) if k == "day" else ""}>{n}</button>' for k, n in L['modes'])
     items = ''
     for i, (zones, mode, title, prods, body) in enumerate(steps):
         tag = {'opt': f'<span class="vtag v-dep">{L["opt"]}</span>', 'eve': f'<span class="vtag v-sw">{L["eve"]}</span>'}.get(mode, '')
@@ -65,7 +65,7 @@ def guide(L, steps, zones_map=None):
                   f'<button type="button" class="tg-step-h" aria-expanded="true"><span class="tg-num">{i + 1:02d}</span><span class="tg-title">{title}</span>{tag}</button>'
                   f'<div class="tg-step-b"><p class="tg-prod">{prods}</p>{body}</div></li>')
     return f'''<div class="tg-guide" data-guide>
-<div class="tg-modes" role="group" aria-label="{L['modes_label']}" hidden>{modes}</div>
+{'<div class="tg-modes" role="group" aria-label="' + L['modes_label'] + '" hidden>' + modes + '</div>' if modes else ''}
 <div class="tg-grid">
 <div class="tg-aside"><div class="tg-face-wrap">{face(L["alt"], L["credit"], zones_map)}<p class="tg-cap lbl" aria-live="polite"></p></div>
 <div class="tg-ctrl" hidden><button type="button" data-prev aria-label="{L['prev']}">←</button><span class="tg-count lbl"></span><button type="button" data-next aria-label="{L['next']}">→</button></div></div>

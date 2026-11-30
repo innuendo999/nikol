@@ -41,7 +41,7 @@ def home():
     h += header(LANG, 'home', '/en/')
     h += home_body(LANG)
     h += reviews(LANG, 'co říkají klientky', pick('nelli', 'zoe', 'polinashu', 'erika', 'darya', 'marie', 'stepanka', 'beata', 'lena'), top=False)
-    h += teaser(LANG, ['blush', 'travel', 'brushes'], 'Z blogu', 'tutoriály a poctivé recenze')
+    h += teaser(LANG, ['catkin', 'blush', 'travel'], 'Z blogu', 'tutoriály a poctivé recenze')
     h += faq(LANG, 'nejčastější otázky', faq_items)
     h += guide_fab(LANG)
     h += footer(LANG, 'Kontaktujte mě', 'Máte dotaz nebo si přejete rezervovat termín?',
